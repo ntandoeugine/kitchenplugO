@@ -13,7 +13,18 @@ const cfg = window.KITCHENPLUG_CONFIG || {};
 const ready = cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes("PASTE_") && cfg.SUPABASE_PUBLISHABLE_KEY && !cfg.SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
 const supabase = ready ? window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY) : null;
 function money(n){return "R"+n.toFixed(2).replace(".00","")}
-function renderMenu(group,target){document.getElementById(target).innerHTML=MENU.filter(x=>x.group===group).map(x=>`<article class="item"><div><h3>${x.name}</h3><span class="price">${money(x.price)}</span></div><button type="button" data-add="${x.id}">Add</button></article>`).join("")}
+const FOOD_IMAGES = {
+ "chips-small":"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80",
+ "chips-medium":"https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=700&q=80",
+ "chips-large":"https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=700&q=80",
+ "kota-basic":"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80",
+ "kota-full-fire":"https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=700&q=80",
+ "kota-extra-full-fire":"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80",
+ "kota-all-in-one":"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80",
+ "kota-all-in-one-coke":"https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=700&q=80"
+};
+const DESCRIPTIONS = {"chips-small":"A little crunch for the craving.","chips-medium":"The perfect everyday portion.","chips-large":"Go big on golden goodness.","kota-basic":"A classic kota, packed with flavour.","kota-full-fire":"A bold kota with a proper kick.","kota-extra-full-fire":"Extra flavour. Extra satisfaction.","kota-all-in-one":"The loaded favourite. All in one.","kota-all-in-one-coke":"All in One Kota with a 500ml Coke."};
+function renderMenu(group,target){document.getElementById(target).innerHTML=MENU.filter(x=>x.group===group).map(x=>`<article class="item"><div class="item-visual"><img src="${FOOD_IMAGES[x.id]}" alt="${x.name}" loading="lazy"></div><div class="item-content"><div><h3>${x.name}</h3><p class="item-description">${DESCRIPTIONS[x.id]}</p><span class="price">${money(x.price)}</span></div><button type="button" data-add="${x.id}">＋ Add to cart</button></div></article>`).join("")}
 function renderCart(){const el=document.getElementById("cart");if(!cart.size){el.innerHTML='<p class="muted">Choose food above to start your order.</p>'}else{el.innerHTML=[...cart].map(([id,q])=>{const x=MENU.find(m=>m.id===id);return `<div class="cart-row"><span>${x.name} × ${q}</span><strong>${money(x.price*q)}</strong><span><button type="button" data-minus="${id}" class="secondary">−</button> <button type="button" data-plus="${id}">+</button></span></div>`}).join("")}document.getElementById("total").textContent=money([...cart].reduce((s,[id,q])=>s+MENU.find(x=>x.id===id).price*q,0))}
 document.addEventListener("click",e=>{const a=e.target.dataset.add,p=e.target.dataset.plus,m=e.target.dataset.minus;if(a)cart.set(a,(cart.get(a)||0)+1);if(p)cart.set(p,cart.get(p)+1);if(m){const n=cart.get(m)-1;if(n)cart.set(m,n);else cart.delete(m)}if(a||p||m)renderCart()});
 renderMenu("chips","chips");renderMenu("kota","kota");renderCart();
