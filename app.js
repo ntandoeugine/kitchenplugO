@@ -1,35 +1,122 @@
 const MENU = [
- {id:"chips-small",name:"Small Chips",price:25,group:"chips"},
- {id:"chips-medium",name:"Medium Chips",price:30,group:"chips"},
- {id:"chips-large",name:"Large Chips",price:35,group:"chips"},
- {id:"kota-basic",name:"Basic Kota",price:30,group:"kota"},
- {id:"kota-full-fire",name:"Full Fire",price:30,group:"kota"},
- {id:"kota-extra-full-fire",name:"Extra Full Fire",price:40,group:"kota"},
- {id:"kota-all-in-one",name:"All in One Kota",price:62,group:"kota"},
- {id:"kota-all-in-one-coke",name:"All in One + 500ml Coke",price:75,group:"kota"}
+  {id:"chips-small",name:"Small Chips",price:25,group:"chips",detail:"Chips · Small portion"},
+  {id:"chips-medium",name:"Medium Chips",price:30,group:"chips",detail:"Chips · Medium portion"},
+  {id:"chips-large",name:"Large Chips",price:35,group:"chips",detail:"Chips · Large portion"},
+  {id:"kota-basic",name:"Basic Kota",price:30,group:"kota",detail:"Kota · Basic option"},
+  {id:"kota-full-fire",name:"Full Fire",price:30,group:"kota",detail:"Kota · Full Fire option"},
+  {id:"kota-extra-full-fire",name:"Extra Full Fire",price:40,group:"kota",detail:"Kota · Extra Full Fire option"},
+  {id:"kota-all-in-one",name:"All in One Kota",price:62,group:"kota",detail:"Kota · All in One option"},
+  {id:"kota-all-in-one-coke",name:"All in One + 500ml Coke",price:75,group:"kota",detail:"All in One Kota · Includes 500ml Coke"}
 ];
-const cart = new Map();
-const cfg = window.KITCHENPLUG_CONFIG || {};
-const ready = cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes("PASTE_") && cfg.SUPABASE_PUBLISHABLE_KEY && !cfg.SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
-const supabase = ready ? window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_PUBLISHABLE_KEY) : null;
-function money(n){return "R"+n.toFixed(2).replace(".00","")}
 const FOOD_IMAGES = {
- "chips-small":"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80",
- "chips-medium":"https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=700&q=80",
- "chips-large":"https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=700&q=80",
- "kota-basic":"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80",
- "kota-full-fire":"https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=700&q=80",
- "kota-extra-full-fire":"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80",
- "kota-all-in-one":"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80",
- "kota-all-in-one-coke":"https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=700&q=80"
+  "chips-small":"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=80",
+  "chips-medium":"https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=700&q=80",
+  "chips-large":"https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=700&q=80",
+  "kota-basic":"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80",
+  "kota-full-fire":"https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=700&q=80",
+  "kota-extra-full-fire":"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=80",
+  "kota-all-in-one":"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=80",
+  "kota-all-in-one-coke":"https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=700&q=80"
 };
-const DESCRIPTIONS = {"chips-small":"A little crunch for the craving.","chips-medium":"The perfect everyday portion.","chips-large":"Go big on golden goodness.","kota-basic":"A classic kota, packed with flavour.","kota-full-fire":"A bold kota with a proper kick.","kota-extra-full-fire":"Extra flavour. Extra satisfaction.","kota-all-in-one":"The loaded favourite. All in one.","kota-all-in-one-coke":"All in One Kota with a 500ml Coke."};
-function renderMenu(group,target){document.getElementById(target).innerHTML=MENU.filter(x=>x.group===group).map(x=>`<article class="item"><div class="item-visual"><img src="${FOOD_IMAGES[x.id]}" alt="${x.name}" loading="lazy"></div><div class="item-content"><div><h3>${x.name}</h3><p class="item-description">${DESCRIPTIONS[x.id]}</p><span class="price">${money(x.price)}</span></div><button type="button" data-add="${x.id}">＋ Add to cart</button></div></article>`).join("")}
-function renderCart(){const el=document.getElementById("cart");if(!cart.size){el.innerHTML='<p class="muted">Choose food above to start your order.</p>'}else{el.innerHTML=[...cart].map(([id,q])=>{const x=MENU.find(m=>m.id===id);return `<div class="cart-row"><span>${x.name} × ${q}</span><strong>${money(x.price*q)}</strong><span><button type="button" data-minus="${id}" class="secondary">−</button> <button type="button" data-plus="${id}">+</button></span></div>`}).join("")}document.getElementById("total").textContent=money([...cart].reduce((s,[id,q])=>s+MENU.find(x=>x.id===id).price*q,0))}
-document.addEventListener("click",e=>{const a=e.target.dataset.add,p=e.target.dataset.plus,m=e.target.dataset.minus;if(a)cart.set(a,(cart.get(a)||0)+1);if(p)cart.set(p,cart.get(p)+1);if(m){const n=cart.get(m)-1;if(n)cart.set(m,n);else cart.delete(m)}if(a||p||m)renderCart()});
-renderMenu("chips","chips");renderMenu("kota","kota");renderCart();
-function showMessage(t){document.getElementById("message").textContent=t}
-document.getElementById("order-form").addEventListener("submit",async e=>{e.preventDefault();if(!cart.size)return showMessage("Please add food to your order.");if(!supabase)return showMessage("Supabase is not configured. Check config.js.");const btn=document.getElementById("place-order");btn.disabled=true;btn.textContent="Sending order…";try{const payload={customer_name:document.getElementById("customer-name").value.trim(),customer_phone:document.getElementById("customer-phone").value.trim(),items:[...cart].map(([id,quantity])=>({id,quantity}))};const {data,error}=await supabase.functions.invoke("place-order",{body:payload});if(error)throw error;if(!data?.tracking_code)throw new Error(data?.error||"Order could not be created.");cart.clear();renderCart();showMessage("Order received! Your order number is "+data.order_number+".");const t=document.getElementById("tracking");t.classList.remove("hidden");document.getElementById("tracking-info").textContent="Order "+data.order_number+": "+data.status+". Save this page to check updates.";localStorage.setItem("kp_tracking_code",data.tracking_code);localStorage.setItem("kp_order_number",data.order_number);const msg=`Hello KitchenPlug, I placed order ${data.order_number}. My name is ${payload.customer_name}. Please confirm my order.`;const link=document.createElement("a");link.href="https://wa.me/27720395629?text="+encodeURIComponent(msg);link.target="_blank";link.rel="noopener";link.className="whatsapp";link.textContent="Contact KitchenPlug on WhatsApp";document.getElementById("tracking").appendChild(link)}catch(err){showMessage("Order failed: "+(err.message||"Please try again."));}finally{btn.disabled=false;btn.textContent="Place order"}});
-async function refreshStatus(){const code=localStorage.getItem("kp_tracking_code");if(!code)return;const {data,error}=await supabase.functions.invoke("order-status",{body:{tracking_code:code}});if(error||!data)return;document.getElementById("tracking-info").textContent=`Order ${localStorage.getItem("kp_order_number")}: ${data.status}${data.eta_minutes?` — estimated ${data.eta_minutes} minutes`:""}.`; }
-document.getElementById("refresh-status").addEventListener("click",refreshStatus);
-if(localStorage.getItem("kp_tracking_code")&&supabase){document.getElementById("tracking").classList.remove("hidden");refreshStatus();setInterval(refreshStatus,20000)}
+const cart = new Map();
+const $ = id => document.getElementById(id);
+const cfg = window.KITCHENPLUG_CONFIG || {};
+const configured = cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes("PASTE_") && cfg.SUPABASE_PUBLISHABLE_KEY && !cfg.SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
+const supabaseClient = configured && window.supabase ? window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_PUBLISHABLE_KEY) : null;
+const money = n => "R" + Number(n).toFixed(2).replace(/\.00$/, "");
+const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderMenu(group, target) {
+  const host = $(target);
+  if (!host) return;
+  host.innerHTML = MENU.filter(item => item.group === group).map(item => `
+    <article class="item">
+      <div class="item-visual"><img src="${FOOD_IMAGES[item.id]}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.style.display='none'"></div>
+      <div class="item-content">
+        <div class="item-copy"><span class="item-category">${group === "chips" ? "CHIPS" : "KOTA"}</span>
+          <h3>${escapeHtml(item.name)}</h3><p class="item-description">${escapeHtml(item.detail)}</p>
+          <span class="price">${money(item.price)}</span>
+        </div>
+        <button type="button" class="add-button" data-add="${item.id}">＋ Add to cart</button>
+      </div>
+    </article>`).join("");
+}
+function renderCart() {
+  const host = $("cart");
+  if (!host) return;
+  if (!cart.size) host.innerHTML = '<p class="muted">Your cart is empty. Choose something from the menu.</p>';
+  else host.innerHTML = [...cart].map(([id, qty]) => {
+    const item = MENU.find(x => x.id === id);
+    return `<div class="cart-row"><div class="cart-item-name"><b>${escapeHtml(item.name)}</b><small>${money(item.price)} each</small></div><div class="cart-quantity"><button type="button" class="secondary" data-minus="${id}" aria-label="Remove one ${escapeHtml(item.name)}">−</button><b>${qty}</b><button type="button" data-plus="${id}" aria-label="Add one ${escapeHtml(item.name)}">+</button></div><strong>${money(item.price * qty)}</strong></div>`;
+  }).join("");
+  const total = [...cart].reduce((sum, [id, qty]) => sum + MENU.find(x => x.id === id).price * qty, 0);
+  $("total").textContent = money(total);
+  const count = [...cart.values()].reduce((a,b)=>a+b,0);
+  const countEl = $("cart-count"); if (countEl) countEl.textContent = count;
+}
+function showMessage(message, isError=false) {
+  const el = $("message"); if (!el) return;
+  el.textContent = message; el.classList.toggle("error-message", isError);
+}
+document.addEventListener("click", event => {
+  const button = event.target.closest("button[data-add],button[data-plus],button[data-minus]");
+  if (!button) return;
+  const add = button.dataset.add, plus = button.dataset.plus, minus = button.dataset.minus;
+  if (add) cart.set(add, (cart.get(add) || 0) + 1);
+  if (plus) cart.set(plus, (cart.get(plus) || 0) + 1);
+  if (minus) { const next = (cart.get(minus) || 0) - 1; if (next > 0) cart.set(minus, next); else cart.delete(minus); }
+  renderCart();
+});
+renderMenu("chips", "chips");
+renderMenu("kota", "kota");
+renderCart();
+
+$("order-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!cart.size) return showMessage("Your cart is empty. Add at least one menu item first.", true);
+  if (!supabaseClient) return showMessage("Ordering is not connected yet. Check the Supabase Project URL and Publishable Key in config.js.", true);
+  const name = $("customer-name").value.trim();
+  const phone = $("customer-phone").value.trim();
+  if (name.length < 2 || phone.replace(/\D/g, "").length < 7) return showMessage("Enter your name and a valid phone number.", true);
+  const button = $("place-order"); button.disabled = true; button.textContent = "Submitting order…";
+  showMessage("Sending your order…");
+  try {
+    const payload = {customer_name:name, customer_phone:phone, items:[...cart].map(([id,quantity])=>({id,quantity}))};
+    const {data,error} = await supabaseClient.functions.invoke("place-order", {body:payload});
+    if (error) {
+      let detail = error.message || "Request failed";
+      try { const response = error.context; if (response && typeof response.json === "function") { const body = await response.clone().json(); if (body.error) detail = body.error; } } catch (_) {}
+      throw new Error(detail + (detail.toLowerCase().includes("cors") ? " — check the Edge Function CORS settings." : ""));
+    }
+    if (data?.error) throw new Error(data.error);
+    if (!data?.tracking_code || !data?.order_number) throw new Error("Supabase responded, but no order reference was returned. Check the place-order function logs.");
+    cart.clear(); renderCart();
+    localStorage.setItem("kp_tracking_code", data.tracking_code);
+    localStorage.setItem("kp_order_number", data.order_number);
+    const tracking = $("tracking"); tracking.classList.remove("hidden");
+    $("tracking-info").textContent = `Order #${data.order_number} has been received. Current status: ${data.status || "received"}.`;
+    showMessage(`Order placed successfully! Your order number is #${data.order_number}.`, false);
+    let wa = $("order-whatsapp");
+    if (!wa) { wa=document.createElement("a"); wa.id="order-whatsapp"; wa.className="whatsapp"; wa.target="_blank"; wa.rel="noopener"; tracking.appendChild(wa); }
+    wa.href = "https://wa.me/27720395629?text=" + encodeURIComponent(`Hello KitchenPlug, I placed order #${data.order_number}. My name is ${name}. Please confirm my order.`);
+    wa.textContent = "Send order reference on WhatsApp";
+    tracking.scrollIntoView({behavior:"smooth",block:"center"});
+    event.target.reset();
+  } catch (err) {
+    console.error("KitchenPlug order error:", err);
+    showMessage("Order not submitted: " + (err.message || "Please try again or contact us on WhatsApp."), true);
+  } finally { button.disabled = false; button.innerHTML = 'Place my order <span>→</span>'; }
+});
+async function refreshStatus() {
+  const code = localStorage.getItem("kp_tracking_code");
+  if (!code || !supabaseClient) return;
+  const {data,error} = await supabaseClient.functions.invoke("order-status", {body:{tracking_code:code}});
+  if (error) { console.error("KitchenPlug status error:",error); return; }
+  if (data?.error) return;
+  $("tracking-info").textContent = `Order #${localStorage.getItem("kp_order_number")}: ${data.status}${data.eta_minutes ? ` · Estimated preparation time: ${data.eta_minutes} minutes` : ""}.`;
+}
+$("refresh-status").addEventListener("click", refreshStatus);
+if (localStorage.getItem("kp_tracking_code")) {
+  $("tracking").classList.remove("hidden");
+  if (supabaseClient) { refreshStatus(); setInterval(refreshStatus, 20000); }
+}
