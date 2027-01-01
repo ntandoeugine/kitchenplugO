@@ -1,1 +1,156 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KitchenPlug Admin</title><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="config.js"></script><script defer src="admin.js"></script></head><body><div class="announcement">KITCHENPLUG · STAFF PORTAL</div><header class="site-header"><div class="wrap head"><a class="brand" href="index.html"><span class="brand-mark">K</span><span>KITCHEN<span class="brand-light">PLUG</span><small>ORDER MANAGEMENT</small></span></a><span style="color:#aaa;font-size:12px">ADMIN DASHBOARD</span></div></header><main class="wrap"><section class="cart-panel admin-card" id="login-panel"><h2>Admin login</h2><form id="login-form"><label>Email<input id="email" type="email" required></label><label>Password<input id="password" type="password" required></label><button>Sign in</button></form><p id="login-message"></p></section><section id="dashboard" class="hidden"><button id="logout" class="secondary">Sign out</button><h2>Orders</h2><p id="admin-message"></p><div id="orders"></div></section></main></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KitchenPlug Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="config.js"></script>
+  <script defer src="admin.js"></script>
+  <style>
+    .order-categories {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 22px 0;
+    }
+    .category-tab {
+      padding: 14px 8px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      background: white;
+      color: #333;
+      cursor: pointer;
+      font-weight: 700;
+    }
+    .category-tab.active {
+      background: #202020;
+      color: white;
+      border-color: #202020;
+    }
+    .category-count {
+      display: block;
+      font-size: 22px;
+      margin-top: 5px;
+    }
+    .admin-order {
+      background: white;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .admin-order h3 { margin-top: 0; }
+    .admin-order label {
+      display: block;
+      max-width: 220px;
+      margin-top: 12px;
+    }
+    .admin-order input {
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+    .admin-actions button { cursor: pointer; }
+    .admin-actions button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+    .order-status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #f1f1f1;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .empty-orders {
+      padding: 25px;
+      background: #fff;
+      border-radius: 10px;
+      text-align: center;
+      color: #777;
+    }
+    @media(max-width:600px) {
+      .order-categories { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .category-tab { font-size: 12px; }
+      .admin-order { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="announcement">KITCHENPLUG · STAFF PORTAL</div>
+
+<header class="site-header">
+  <div class="wrap head">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">K</span>
+      <span>
+        KITCHEN<span class="brand-light">PLUG</span>
+        <small>ORDER MANAGEMENT</small>
+      </span>
+    </a>
+    <span style="color:#aaa;font-size:12px">ADMIN DASHBOARD</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="cart-panel admin-card" id="login-panel">
+    <h2>Admin login</h2>
+    <form id="login-form">
+      <label>Email
+        <input id="email" type="email" required>
+      </label>
+      <label>Password
+        <input id="password" type="password" required>
+      </label>
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="login-message"></p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <button id="logout" class="secondary" type="button">Sign out</button>
+
+    <h2>Order Management</h2>
+    <p id="admin-message"></p>
+
+    <div class="order-categories">
+      <button class="category-tab active" data-category="awaiting_approval">
+        Pending
+        <span class="category-count" id="count-pending">0</span>
+      </button>
+
+      <button class="category-tab" data-category="accepted">
+        Accepted
+        <span class="category-count" id="count-accepted">0</span>
+      </button>
+
+      <button class="category-tab" data-category="ready">
+        Ready
+        <span class="category-count" id="count-ready">0</span>
+      </button>
+
+      <button class="category-tab" data-category="rejected">
+        Rejected
+        <span class="category-count" id="count-rejected">0</span>
+      </button>
+    </div>
+
+    <h3 id="category-heading">Pending Orders</h3>
+    <div id="orders"></div>
+  </section>
+
+</main>
+</body>
+</html>
