@@ -1,117 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KitchenPlug | Order Online</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171714">
+  <meta name="description" content="Fresh chips and loaded kotas from KitchenPlug. Add to cart and place your order in minutes.">
+  <title>KitchenPlug — Good food. No fuss.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="config.js"></script>
-  <script defer src="app.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="config.js"></script><script defer src="app.js"></script>
 </head>
-
 <body>
-
-<header class="site-header">
-  <div class="header-inner">
-    <a class="logo" href="#">KITCHEN<span>PLUG</span></a>
-    <a class="whatsapp" href="https://wa.me/27720395629" target="_blank">
-      WhatsApp Us
-    </a>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="hero-content">
-    <span class="eyebrow">FRESHLY MADE. ALWAYS DELICIOUS.</span>
-    <h1>Your cravings.<br><span>Our kitchen.</span></h1>
-    <p>Choose your favourite chips or kota and place your order.</p>
-    <a href="#menu" class="hero-button">Explore Menu ↓</a>
-  </div>
-</section>
-
-<main class="main-content" id="menu">
-
-  <div class="section-heading">
-    <span class="eyebrow">WHAT'S COOKING?</span>
-    <h2>Our Menu</h2>
-    <p>Choose your food and add it to your order.</p>
-  </div>
-
-  <section class="menu-section">
-    <div class="category-heading">
-      <h2>🍟 Chips</h2>
-      <span>Fresh and crispy</span>
-    </div>
-    <div id="chips" class="menu"></div>
-  </section>
-
-  <section class="menu-section">
-    <div class="category-heading">
-      <h2>🥪 Kota</h2>
-      <span>Made to satisfy</span>
-    </div>
-    <div id="kota" class="menu"></div>
-  </section>
-
-  <section class="order-panel panel">
-    <div class="section-heading">
-      <span class="eyebrow">ALMOST THERE</span>
-      <h2>Your Order</h2>
-      <p>Check your selection before placing your order.</p>
-    </div>
-
-    <div id="cart">
-      <p class="muted">Your order is empty. Add something from our menu.</p>
-    </div>
-
-    <div class="total">
-      <span>Total</span>
-      <strong id="total">R0</strong>
-    </div>
-
-    <form id="order-form">
-      <h3>Your details</h3>
-
-      <label>
-        Full name
-        <input id="customer-name" type="text" required maxlength="80"
-          placeholder="Enter your name" autocomplete="name">
-      </label>
-
-      <label>
-        Phone number
-        <input id="customer-phone" type="tel" required maxlength="20"
-          placeholder="e.g. 0721234567" autocomplete="tel">
-      </label>
-
-      <button type="submit" id="place-order" class="order-button">
-        PLACE MY ORDER
-      </button>
-    </form>
-
-    <p id="message" role="status"></p>
-    <p class="payment-note">No online checkout. Simply place your order.</p>
-  </section>
-
-  <section id="tracking" class="panel hidden">
-    <h2>Order Tracking</h2>
-    <p id="tracking-info"></p>
-    <button id="refresh-status" type="button" class="secondary">
-      Refresh Status
-    </button>
-  </section>
-
-</main>
-
-<footer>
-  <h2>KITCHENPLUG</h2>
-  <p>Good food. Good mood.</p>
-  <a href="https://wa.me/27720395629" target="_blank">
-    Chat with us on WhatsApp
-  </a>
-  <p>© 2027 KitchenPlug. All rights reserved.</p>
-</footer>
-
-</body>
-</html>
+  <div class="announcement">FRESHLY MADE. BIG FLAVOUR. <span>Order online in a few taps.</span></div>
+  <header class="site-header"><div class="wrap head">
+    <a class="brand" href="#top" aria-label="KitchenPlug home"><span class="brand-mark">K</span><span>KITCHEN<span class="brand-light">PLUG</span><small>GOOD FOOD. NO FUSS.</small></span></a>
+    <nav><a href="#menu">Our menu</a><a href="#order">Your order</a></nav>
+    <a class="header-wa" href="https://wa.me/27720395629" target="_blank" rel="noopener">WhatsApp us <span>↗</span></a>
+  </div></header>
+  <main id="top">
+    <section class="hero"><div class="hero-shape shape-one"></div><div class="hero-shape shape-two"></div><div class="wrap hero-inner">
+      <div class="hero-copy"><div class="eyebrow"><i></i> THE GOOD STUFF STARTS HERE</div><h1>Cravings?<br><em>Plug in.</em></h1><p>Golden chips. Loaded kotas. Serious flavour. Pick your favourites, add them to your cart and place your order — easy.</p><a class="primary-link" href="#menu">Explore the menu <span>↓</span></a><div class="hero-note"><span>✦</span> Made fresh when you order</div></div>
+      <div class="hero-art"><div class="hero-photo"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=1100&q=85" alt="Fresh golden crispy chips"></div><div class="photo-tag"><b>100%</b><span>CRAVE<br>WORTHY</span></div><div class="hero-sticker">GOOD<br>MOOD<br>FOOD <b>✳</b></div></div>
+    </div></section>
+    <section class="menu-section wrap" id="menu">
+      <div class="section-heading"><div><div class="eyebrow dark"><i></i> PICK YOUR PLEASURE</div><h2>The menu<span>.</span></h2></div><p>Tap <b>Add to cart</b> on anything that looks good. Your order total updates as you go.</p></div>
+      <div class="category-heading"><span class="category-icon">🍟</span><div><h3>Chips</h3><p>Golden, crispy and made to hit the spot.</p></div><span class="category-count">03 ITEMS</span></div>
+      <div id="chips" class="menu-grid"></div>
+      <div class="category-heading kota-heading"><span class="category-icon">🥪</span><div><h3>Kotas</h3><p>Properly loaded. Properly satisfying.</p></div><span class="category-count">05 ITEMS</span></div>
+      <div id="kota" class="menu-grid"></div>
+    </section>
+    <section class="order-section" id="order"><div class="wrap order-layout">
+      <div class="order-intro"><div class="eyebrow"><i></i> ALMOST THERE</div><h2>Your food.<br><em>Your call.</em></h2><p>Check your cart, enter your details and place your order. No checkout. No online payment.</p><div class="order-steps"><div><b>01</b><span>Add your favourites</span></div><div><b>02</b><span>Enter your details</span></div><div><b>03</b><span>Place your order</span></div></div></div>
+      <div class="cart-panel"><div class="cart-title"><div><span class="eyebrow dark">YOUR SELECTION</span><h3>Order summary</h3></div><span class="cart-bag">🛍</span></div>
+        <div id="cart" class="cart-items"><p class="muted">Your cart is waiting. Add something delicious!</p></div>
+        <div class="cart-total"><span>Order total</span><strong id="total">R0</strong></div>
+        <form id="order-form" class="order-form"><label>Your name<input id="customer-name" required maxlength="80" autocomplete="name" placeholder="e.g. Thabo"></label><label>Phone number<input id="customer-phone" required type="tel" maxlength="20" autocomplete="tel" placeholder="e.g. 072 123 4567"></label><button type="submit" id="place-order" class="place-button">Place my order <span>→</span></button></form>
+        <p class="no-payment">No online payment required. We'll confirm your order.</p><p id="message" role="status" aria-live="polite"></p>
+      </div>
+    </div></section>
+    <section id="tracking" class="tracking-panel wrap hidden"><div class="tracking-icon">✓</div><div><div class="eyebrow dark">ORDER UPDATE</div><h3>Your order is in the system.</h3><p id="tracking-info">Your order status will appear here.</p><button id="refresh-status" type="button" class="refresh-button">Refresh status ↻</button></div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand footer-brand" href="#top"><span class="brand-mark">K</span><span>KITCHEN<span class="brand-light">PLUG</span><small>GOOD FOOD. NO FUSS.</small></span></a><p>Big flavour. Easy ordering.</p><a href="https://wa.me/27720395629" target="_blank" rel="noopener">Need help? Chat with us ↗</a></div><div class="wrap copyright">© 2027 KitchenPlug. Made for hungry people.</div></footer>
+</body></html>
