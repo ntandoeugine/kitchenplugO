@@ -1,12 +1,117 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KitchenPlug | Order Food</title><link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="config.js"></script><script defer src="app.js"></script></head>
-<body><header><div class="wrap head"><div><h1>KITCHENPLUG</h1><p>Fresh food. Easy ordering.</p></div><a class="whatsapp" href="https://wa.me/27720395629" target="_blank" rel="noopener">WhatsApp us</a></div></header>
-<main class="wrap">
-<section><h2>Chips</h2><div id="chips" class="menu"></div></section>
-<section><h2>Kota</h2><div id="kota" class="menu"></div></section>
-<section class="panel"><h2>Your order</h2><div id="cart"><p class="muted">Choose food above to start your order.</p></div><div class="total">Total: <strong id="total">R0</strong></div>
-<form id="order-form"><label>Your name<input id="customer-name" required maxlength="80" autocomplete="name"></label><label>Phone number<input id="customer-phone" required type="tel" maxlength="20" autocomplete="tel" placeholder="e.g. 0721234567"></label><button type="submit" id="place-order">Place order</button></form><p id="message" role="status"></p></section>
-<section id="tracking" class="panel hidden"><h2>Track your order</h2><p id="tracking-info"></p><button id="refresh-status" type="button" class="secondary">Refresh status</button></section>
-</main><footer>Need help? <a href="https://wa.me/27720395629" target="_blank" rel="noopener">Chat with KitchenPlug on WhatsApp</a></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KitchenPlug | Order Online</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#">KITCHEN<span>PLUG</span></a>
+    <a class="whatsapp" href="https://wa.me/27720395629" target="_blank">
+      WhatsApp Us
+    </a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">FRESHLY MADE. ALWAYS DELICIOUS.</span>
+    <h1>Your cravings.<br><span>Our kitchen.</span></h1>
+    <p>Choose your favourite chips or kota and place your order.</p>
+    <a href="#menu" class="hero-button">Explore Menu ↓</a>
+  </div>
+</section>
+
+<main class="main-content" id="menu">
+
+  <div class="section-heading">
+    <span class="eyebrow">WHAT'S COOKING?</span>
+    <h2>Our Menu</h2>
+    <p>Choose your food and add it to your order.</p>
+  </div>
+
+  <section class="menu-section">
+    <div class="category-heading">
+      <h2>🍟 Chips</h2>
+      <span>Fresh and crispy</span>
+    </div>
+    <div id="chips" class="menu"></div>
+  </section>
+
+  <section class="menu-section">
+    <div class="category-heading">
+      <h2>🥪 Kota</h2>
+      <span>Made to satisfy</span>
+    </div>
+    <div id="kota" class="menu"></div>
+  </section>
+
+  <section class="order-panel panel">
+    <div class="section-heading">
+      <span class="eyebrow">ALMOST THERE</span>
+      <h2>Your Order</h2>
+      <p>Check your selection before placing your order.</p>
+    </div>
+
+    <div id="cart">
+      <p class="muted">Your order is empty. Add something from our menu.</p>
+    </div>
+
+    <div class="total">
+      <span>Total</span>
+      <strong id="total">R0</strong>
+    </div>
+
+    <form id="order-form">
+      <h3>Your details</h3>
+
+      <label>
+        Full name
+        <input id="customer-name" type="text" required maxlength="80"
+          placeholder="Enter your name" autocomplete="name">
+      </label>
+
+      <label>
+        Phone number
+        <input id="customer-phone" type="tel" required maxlength="20"
+          placeholder="e.g. 0721234567" autocomplete="tel">
+      </label>
+
+      <button type="submit" id="place-order" class="order-button">
+        PLACE MY ORDER
+      </button>
+    </form>
+
+    <p id="message" role="status"></p>
+    <p class="payment-note">No online checkout. Simply place your order.</p>
+  </section>
+
+  <section id="tracking" class="panel hidden">
+    <h2>Order Tracking</h2>
+    <p id="tracking-info"></p>
+    <button id="refresh-status" type="button" class="secondary">
+      Refresh Status
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  <h2>KITCHENPLUG</h2>
+  <p>Good food. Good mood.</p>
+  <a href="https://wa.me/27720395629" target="_blank">
+    Chat with us on WhatsApp
+  </a>
+  <p>© 2027 KitchenPlug. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
