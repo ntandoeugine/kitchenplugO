@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KitchenPlug | Order Food</title><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="config.js"></script><script defer src="app.js"></script></head>
+<body><header><div class="wrap head"><div><h1>KITCHENPLUG</h1><p>Fresh food. Easy ordering.</p></div><a class="whatsapp" href="https://wa.me/27720395629" target="_blank" rel="noopener">WhatsApp us</a></div></header>
+<main class="wrap">
+<section><h2>Chips</h2><div id="chips" class="menu"></div></section>
+<section><h2>Kota</h2><div id="kota" class="menu"></div></section>
+<section class="panel"><h2>Your order</h2><div id="cart"><p class="muted">Choose food above to start your order.</p></div><div class="total">Total: <strong id="total">R0</strong></div>
+<form id="order-form"><label>Your name<input id="customer-name" required maxlength="80" autocomplete="name"></label><label>Phone number<input id="customer-phone" required type="tel" maxlength="20" autocomplete="tel" placeholder="e.g. 0721234567"></label><button type="submit" id="place-order">Place order</button></form><p id="message" role="status"></p></section>
+<section id="tracking" class="panel hidden"><h2>Track your order</h2><p id="tracking-info"></p><button id="refresh-status" type="button" class="secondary">Refresh status</button></section>
+</main><footer>Need help? <a href="https://wa.me/27720395629" target="_blank" rel="noopener">Chat with KitchenPlug on WhatsApp</a></footer></body></html>
